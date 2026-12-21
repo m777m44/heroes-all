@@ -1,0 +1,20 @@
+{
+  "versionCode": 135,
+  "versionName": "68.0.0",
+  "tag": "v68.0.0",
+  "apkUrl": "https://huggingface.co/HEROES2002/heroesgpt-updates/resolve/main/HeroesGPT-latest.apk",
+  "apkUrlNamed": "https://huggingface.co/HEROES2002/heroesgpt-mm/resolve/main/HeroesGPT-MM-62.5.0.apk",
+  "apkUrlRaw": "https://huggingface.co/HEROES2002/heroesgpt-mm/resolve/main/HeroesGPT-MM-62.5.0.apk",
+  "sha256": "6b505b79f7d20d1df01b06daffd8c656f1bb158333c79fb0be20579fd5746640",
+  "sizeBytes": 18526610,
+  "added": [
+    "رابط تحديث جديد مستقل: HEROES2002/heroesgpt-updates — التحديث الداخلي بقى مربوط عليه مع GitHub كمصدر بديل."
+  ],
+  "changed": [
+    "زر المكالمة بقى 34dp بخلفية دائرية ملوّنة وأيقونة بيضاء — أوضح وأكبر، ملاصق لزر الإرسال."
+  ],
+  "fixed": [
+    "أزرار مركز MM: كانت الضغطة ممكن تفشل بصمت لو أي findViewById رجع null أو الشاشة مش مسجّلة. دلوقتي كل زر مربوط بأمان، وأي فشل بيظهر رسالة Toast باسم الشاشة والسبب بدل لا شيء."
+  ],
+  "notes": ""
+}
