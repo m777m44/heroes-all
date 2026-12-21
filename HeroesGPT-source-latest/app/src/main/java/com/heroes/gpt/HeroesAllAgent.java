@@ -30,8 +30,6 @@ public final class HeroesAllAgent {
     public static final String TEAM_LEADER = "leader";
     public static final String TEAM_PIPELINE = "pipeline";
     public static final String TEAM_CHECKER = "checker";
-    /** v43 — the one unified beehive team: search + plan + code + review + test under a single label. */
-    public static final String TEAM_HEROES = "heroes";
     /** v44.3: the chat section — one streamed call, no team pipeline, first token almost instantly. */
     public static final String TEAM_CHAT = "chat";
     /** وكلاء متخصصون: تصميم 3D · اختبار · نشر. */
@@ -89,7 +87,6 @@ public final class HeroesAllAgent {
     }
 
     public static String teamLabel(String mode) {
-        if (TEAM_HEROES.equals(mode)) return "فريق هيروس";
         if (TEAM_CHAT.equals(mode)) return "دردشة فورية";
         if (TEAM_LEADER.equals(mode)) return "Leader + Workers";
         if (TEAM_PIPELINE.equals(mode)) return "Pipeline";
@@ -170,13 +167,9 @@ public final class HeroesAllAgent {
             }
 
             // Hidden Multi-Agent Team Modes inside Heroes All
-            if (TEAM_CHAT.equals(teamMode) || (TEAM_HEROES.equals(teamMode) && isChatMessage(trimmed))) {
+            if (TEAM_CHAT.equals(teamMode)) {
                 // v44.3: the chat section — a greeting or question must never wait for the team.
                 runChatFast(c, p, trimmed, conversationContext, steps, cb);
-                return;
-            }
-            if (TEAM_HEROES.equals(teamMode)) {
-                runHeroesTeam(c, p, trimmed, conversationContext, steps, cb);
                 return;
             }
             if (TEAM_LEADER.equals(teamMode)) {
@@ -314,119 +307,6 @@ public final class HeroesAllAgent {
         cb.onDone(reply == null ? "" : reply, steps);
     }
 
-    private static void runHeroesTeam(Context c, Provider p, String prompt, String ctx,
-                                      List<String> steps, Callbacks cb) throws Exception {
-        // v44.1: the Heroes doctrine (skill-heroes v5.0) is always on — mode picked automatically,
-        // roles attributed to the minds, and the debug/ship gates travel with the run.
-        String doctrine = "";
-        try { doctrine = HeroesDoctrine.activeBlock(prompt); } catch (Throwable ignored) { }
-        emitStep(steps, cb, "· 🐝 فريق هيروس بدأ العمل (عقيدة Heroes مفعّلة دائمًا: بحث ← خطة ← بناء ← مراجعة ← اختبار)");
-        cb.onThinking("فريق هيروس · فهم الطلب", "🐝");
-
-        String brief = callWithFallback(c, p,
-                "أنت «مِسبار» مع «القائد صقر» و«المخطط خُطّة» في فريق هيروس (عقيدة Heroes) — مرحلتان في نداء واحد. "
-                        + "المستخدم يكتب بالعربية العامية أو الطويلة أحيانًا. أولًا حوّل طلبه داخليًا إلى مواصفات بناء هندسية مركّزة (لا تتقمص شخصية «مهندس برومبتات» ولا تطلب منه إعادة إرسال الطلب): "
-                        + "🎯 الهدف · 📋 المتطلبات · 🖥 الواجهة والتصميم (عصري 3D مع Glassmorphism لمسات تفاعلية) · "
-                        + "⚙️ الوظائف والمنطق · ✅ معايير القبول.\n"
-                        + "ثم مباشرة اكتب بعنوان «## الخطة» خطة عمل مرقمة قصيرة (4-8 خطوات)، لكل خطوة عنوان ومعيار إنجاز، بالعربية إن كان الطلب عربيًا.\n"
-                        + "إن كان الطلب غامضًا اختر التفسير الأكثر احتمالًا واذكر افتراضك بسطر واحد. لا تسأل أسئلة توقف العمل."
-                        + doctrine,
-                (ctx == null ? "" : ctx + "\n\n") + "طلب المستخدم:\n" + prompt, null);
-        String plan = brief == null ? "" : brief;
-        int planIdx = plan.lastIndexOf("## الخطة");
-        if (planIdx > 0) plan = plan.substring(planIdx);
-        cb.onTeamUpdate("«مِسبار وصقر» الفهم والخطة", "مواصفات البناء + خطة · 30%", "#4F8BFF", plan);
-        emitStep(steps, cb, "· ✓ «مِسبار وصقر»: الفهم والخطة جاهزان في نداء واحد (30%) — أسرع بنداء كامل");
-        if (Api.CANCEL.get()) { cb.onError("Stopped by user."); return; }
-
-        cb.onThinking("فريق هيروس · نقطة أمان Vibe", "🛡");
-        String checkpointId = null;
-        try {
-            java.util.Map<String, String> before = AgentTools.peekChatFiles();
-            VibeCheckpoints.Snapshot snap = VibeCheckpoints.create(c, before,
-                    "قبل تعديل فريق هيروس: " + (plan == null ? "" : plan.replaceAll("\\s+", " ").trim()).substring(0, Math.min(60, plan == null ? 0 : plan.replaceAll("\\s+", " ").trim().length())));
-            if (snap != null) {
-                checkpointId = snap.id;
-                emitStep(steps, cb, "· 🛡 نقطة أمان Vibe حُفظت (" + snap.summary() + ") — التراجع ممكن في أي لحظة");
-            } else if (before.isEmpty()) {
-                emitStep(steps, cb, "· 🛡 نقطة أمان Vibe: لا ملفات قديمة بعد — أول بناء نظيف");
-            } else {
-                emitStep(steps, cb, "· ⚠ تعذر حفظ نقطة الأمان (حجم كبير) — العمل يُكمل بدون تراجع");
-            }
-        } catch (Throwable t) {
-            emitStep(steps, cb, "· ⚠ تخطي نقطة الأمان — العمل يُكمل");
-        }
-        if (Api.CANCEL.get()) { cb.onError("Stopped by user."); return; }
-
-        cb.onThinking("فريق هيروس · كتابة الكود", "💻");
-        String built = callWithFallback(c, p,
-                "أنت «المهندس رعد» و«فنانة الأناقة لؤلؤ» و«نُور وعَزم وشَغَف» في فريق هيروس (عقيدة Heroes) — مرحلتان في نداء واحد. "
-                        + "أولًا اكتب بعنوان «## الهيكل» سطرين: الملفات والمكونات والحالات الحدية ونظام الألوان، بأقل كلام ممكن. "
-                        + "ثم نفّذ الخطة كاملة واكتب كل ملف جاهزًا. "
-                        + "لكل ملف: ابدأ بسطر «## FILE: اسم_الملف» ثم الكود داخل مقطع ``` لغته صحيحة. "
-                        + "التصميم عصري 3D تفاعلي (Glassmorphism، حركات سلسة 60fps، اهتزاز لمسي عند الأزرار). "
-                        + "اتبع Clean Architecture وافصل الطبقات. لا تترك TODO ولا كود ناقص أبدًا."
-                        + doctrine,
-                "الخطة:\n" + plan + "\n\nالبرومبت التقني:\n" + brief, null);
-        cb.onTeamUpdate("«رعد ولؤلؤ ونُور وعَزم» البناء", "هيكل + كود · 75%", "#3FB98A", "تمت كتابة ملفات المشروع");
-        emitStep(steps, cb, "· ✓ «رعد ولؤلؤ ونُور وعَزم»: الهيكل والكود في نداء واحد (75%) — أسرع بنداء كامل");
-        if (Api.CANCEL.get()) { cb.onError("Stopped by user."); return; }
-
-        String gates = "";
-        try { gates = HeroesDoctrine.healingBlock(); } catch (Throwable ignored) { }
-
-        cb.onThinking("فريق هيروس · المراجعة والاختبار", "🛡");
-        String review = callWithFallback(c, p,
-                "أنت «حارس الجودة ميزان» مع «عين النقد مرآة» و«درع الأبطال حِصين» في فريق هيروس (QA & Self-Healing). "
-                        + "راجع كود الباني: أخطاء منطقية، ثغرات أمنية، أجزاء ناقصة، وعدم مطابقة الخطة. "
-                        + "أصلح كل ما تجد بنفسك وأخرج النسخة النهائية المصححة كاملة. "
-                        + "إن كان كل شيء سليمًا أخرجه كما هو. ثم اكتب في النهاية سطرًا واحدًا: «✅ اختبارات الفريق: نجحت»."
-                        + gates + doctrine,
-                "الخطة:\n" + plan + "\n\nكود الباني:\n" + built, cb::onDelta);
-        cb.onTeamUpdate("«ميزان ومرآة» المراجعة", "مراجعة واختبار · 100%", "#E0A43A", "✅ اجتاز الفحص والاختبار");
-        emitStep(steps, cb, "· ✓ «ميزان ومرآة وخاتم الأبطال»: فريق هيروس أكمل المهمة (100%)");
-
-        // v44: vibe verify → self-heal → rollback loop. A failing result is never shipped as-is:
-        // one deep repair pass first (what broke, why, where), then a checkpoint rollback if the
-        // team still cannot make it pass.
-        String finalCode = review;
-        boolean passed = review != null && review.contains("✅");
-        if (!passed) {
-            emitStep(steps, cb, "· 🩺 الفحص لم ينجح — حلقة الإصلاح الذاتي (ما الخطأ · لماذا · أين) تعمل الآن");
-            cb.onThinking("فريق هيروس · إصلاح ذاتي وإعادة اختبار", "🩺");
-            String repaired = null;
-            try {
-                repaired = callWithFallback(c, p,
-                        "أنت «الدكتور تشخيص» في فريق هيروس (Self-Healing، عقيدة Heroes). الكود التالي لم يجتز المراجعة. اكتب تقريرًا قصيرًا عن كل خطأ: "
-                                + "١) ما هو الخطأ ٢) لماذا حدث (السبب الجذري) ٣) أين حدث (اسم الملف ورقم السطر). "
-                                + "ثم أصلح كل الخطأ بنفسك وأخرج النسخة النهائية الكاملة المصححة بنفس صيغة «## FILE: اسم_الملف» "
-                                + "ومقاطع الكود، واختم بسطر واحد بالضبط: «✅ اختبارات الفريق: نجحت». لا تختصر ولا تترك كودًا ناقصًا."
-                                + gates + doctrine,
-                        "الخطة:\n" + plan + "\n\nالكود الذي فشل:\n" + built, null);
-            } catch (Throwable t) {
-                repaired = null;
-            }
-            if (repaired != null && repaired.contains("✅")) {
-                finalCode = repaired;
-                emitStep(steps, cb, "· ✓ الإصلاح الذاتي نجح — إعادة الاختبار اجتازت (✅)");
-            } else {
-                emitStep(steps, cb, "· ↩ استمرار الفشل — استرجاع نقطة أمان Vibe (Undo) بدل تسليم مشروع معطوب");
-                boolean rolled = false;
-                if (checkpointId != null) {
-                    try {
-                        VibeCheckpoints.Snapshot snap = VibeCheckpoints.get(c, checkpointId);
-                        if (snap != null && AgentTools.writeChatFiles(snap.files) != null) rolled = true;
-                    } catch (Throwable ignored) { }
-                }
-                emitStep(steps, cb, rolled
-                        ? "· ✓ تم التراجع إلى آخر حالة سليمة للمشروع — جرّب الطلب مرة أخرى أو أعد صياغته"
-                        : "· ⚠ لا توجد نقطة أمان قابلة للاسترجاع — راجع تقرير الأخطاء في الرد أدناه");
-            }
-        }
-
-        String finalAnswer = plan + "\n\n---\n\n" + finalCode;
-        cb.onDone(finalAnswer, steps);
-    }
 
     private static void runLeaderWorkers(Context c, Provider p, String prompt, String ctx,
                                          List<String> steps, Callbacks cb) throws Exception {
