@@ -1,0 +1,87 @@
+plugins {
+    id 'com.android.application'
+}
+
+// HEROESGPT v41.0.0 · Deep System Merging (Studio Core, Programming, Agent Heroes, Silent Puter AI), Dynamic Per-Chat Glassmorphic Background (60fps), Full Arabic RTL / English LTR Localization, 12 Keyless Parallel Search Engines & Animated Multi-Color Search UI
+android {
+    namespace 'com.heroes.gpt'
+    compileSdk 34
+
+    signingConfigs {
+        heroes {
+            def ksPath = System.getenv("HEROES_KEYSTORE_PATH")
+            storeFile ksPath ? file(ksPath) : rootProject.file('keystore/heroes.jks')
+            storePassword System.getenv("KEYSTORE_PASSWORD") ?: 'HeroesGPT2026'
+            keyAlias System.getenv("KEY_ALIAS") ?: 'heroes'
+            keyPassword System.getenv("KEY_PASSWORD") ?: 'HeroesGPT2026'
+            // كل مخططات التوقيع: بعض الأجهزة بترفض "App not installed" لو v1 ناقص
+            enableV1Signing true
+            enableV2Signing true
+            enableV3Signing true
+            enableV4Signing true
+        }
+    }
+
+    aaptOptions {
+        ignoreAssetsPattern '!.svn:!.ds_store:!*.scc:!CVS:!thumbs.db:!picasa.ini:!*~'
+    }
+
+    defaultConfig {
+        applicationId "com.heroes.gpt"
+        minSdk 26
+        targetSdk 34
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        versionCode 237
+        versionName "78.2.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.heroes
+        }
+        debug {
+            signingConfig signingConfigs.heroes
+        }
+    }
+
+    // HEROES Linux sandbox: PRoot ships as lib*.so executables. They must be extracted to the
+    // native library directory (the only place an app targeting API 29+ may exec from) and
+    // must not be touched by the strip step.
+    packagingOptions {
+        jniLibs {
+            useLegacyPackaging true
+            keepDebugSymbols += ['**/libproot.so', '**/libproot-loader.so']
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    androidTestImplementation 'androidx.test:core:1.5.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.1.5'
+    androidTestImplementation 'androidx.test:runner:1.5.2'
+    // v30: Chrome Custom Tabs for the OAuth sign-in pages (Google refuses embedded WebViews)
+    implementation 'androidx.browser:browser:1.8.0'
+    implementation 'androidx.security:security-crypto:1.1.0-alpha06'
+    // v32: one-tap Google sign-in with the phone's own account list (no client ID typed by the user)
+    implementation 'com.google.android.gms:play-services-auth:21.2.0'
+    // v32: a job that runs when the connection is back, kept across app kills and reboots
+    implementation 'androidx.work:work-runtime:2.9.1'
+    // One Kotlin standard library for the two libraries above (they are written in Kotlin).
+    implementation platform('org.jetbrains.kotlin:kotlin-bom:1.9.24')
+    implementation 'org.tukaani:xz:1.9'
+    implementation 'org.apache.commons:commons-compress:1.26.2'
+}
+
+// v45.1: bundle the release changelog (latest.json) into the APK so the
+// "updated to vX" dialog always shows the real added/changed/fixed delta.
+tasks.register('copyLatestJson', Copy) {
+    from rootProject.file('latest.json')
+    into file('src/main/assets')
+}
+tasks.named('preBuild') { dependsOn tasks.named('copyLatestJson') }
