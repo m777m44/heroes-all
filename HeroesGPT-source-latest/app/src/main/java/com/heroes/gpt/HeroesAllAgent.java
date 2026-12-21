@@ -536,7 +536,7 @@ public final class HeroesAllAgent {
             sb.append("\nYou have live phone & builder tools available. To invoke a tool, emit EXACTLY one JSON object inside <tool>...</tool> tags:\n")
                     .append("<tool>{\"name\":\"read_screen\",\"arguments\":{}}</tool>\n")
                     .append("Available tools:\n")
-                    .append("- read_screen(), tap(id), tap_xy(x,y), long_press(id), type_text(id,text,submit), scroll(direction), swipe(x1,y1,x2,y2,duration_ms), press(key)\n")
+                    .append("- read_screen(), wait_for(text,timeout_ms), tap(id), tap_xy(x,y), long_press(id), type_text(id,text,submit), scroll(direction), swipe(x1,y1,x2,y2,duration_ms), press(key)\n")
                     .append("- open_app(app), list_apps(), open_url(url), screenshot(), wait(ms), wait_for(text,timeout_ms), point_out(id,note)\n")
                     .append("- confirm(title,detail,value), ask(question,default)\n")
                     .append("- notifications(limit), reply_notification(key,text)\n")
@@ -577,6 +577,13 @@ public final class HeroesAllAgent {
         try {
             sb.append(HeroesDoctrine.activeBlock(null));
         } catch (Throwable ignored) { }
+
+        // v60: long-conversation memory discipline, quality gates, RTL, and Flutter reality check.
+        sb.append("\n\n[انضباط الذاكرة] إذا طالت المحادثة أو تكرّر الموضوع، احفظ النقاط المهمة عبر memory_save واستدِعها عبر memory_recall قبل الرد، ولا تعتمد على سياق الرسائل الأخيرة فقط.")
+                .append("\n[بوابات الجودة] قبل تسليم أي كود أو تطبيق، مرره على حارس الجودة ميزان (فحص أخطاء منطقية وأمنية) ثم على عين النقد مرآة (مراجعة نهائية مطابقة للخطة).")
+                .append("\n[RTL] أي واجهة عربية تُنشأ يجب أن تحمل direction:rtl و text-align:right، وتُختبر على WebView مع النصوص العربية.")
+                .append("\n[Flutter] بيئة الجهاز لا تحتوي على Flutter SDK. إذا طلب المستخدم Flutter، نبّهه بلطف واقترح بديل HTML5/WebView يعمل فوراً عبر html5_app_generate.");
+
         return sb.toString();
     }
 
