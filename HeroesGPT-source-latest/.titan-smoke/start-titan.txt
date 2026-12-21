@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.heroes.gpt/.TitanActivity }
+Status: ok
+LaunchState: WARM
+Activity: com.heroes.gpt/.TitanActivity
+TotalTime: 211
+WaitTime: 214
+Complete

@@ -1,0 +1,21 @@
+{
+  "brave": "",
+  "serper": "",
+  "tavily": "",
+  "google_cse_key": "",
+  "google_cse_cx": "",
+  "bing": "",
+  "searxng_url": "",
+  "exa": "",
+  "perplexity": "",
+  "openai": "",
+  "anthropic": "",
+  "google": "",
+  "groq": "",
+  "openrouter": "",
+  "deepseek": "",
+  "xai": "",
+  "ollama_url": "http://127.0.0.1:11434/v1",
+  "llama_url": "http://127.0.0.1:8080/v1",
+  "gh_token": ""
+}
