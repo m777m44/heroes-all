@@ -1,0 +1,174 @@
+{
+ "categories": [
+  {
+   "name": "تصاميم 3D",
+   "items": [
+    {
+     "t": "Spline",
+     "u": "https://spline.design",
+     "d": "تصميم 3D تفاعلي وتصدير للويب"
+    },
+    {
+     "t": "Vectary",
+     "u": "https://www.vectary.com",
+     "d": "3D ويب مجاني + تصدير GLB"
+    },
+    {
+     "t": "Poly Pizza",
+     "u": "https://poly.pizza",
+     "d": "موديلات 3D مجانية CC0"
+    },
+    {
+     "t": "Sketchfab",
+     "u": "https://sketchfab.com",
+     "d": "مكتبة موديلات 3D ضخمة"
+    },
+    {
+     "t": "Shapefest",
+     "u": "https://www.shapefest.com",
+     "d": "أشكال 3D شفافة PNG"
+    },
+    {
+     "t": "3D Icons",
+     "u": "https://3dicons.co",
+     "d": "أيقونات 3D مفتوحة المصدر"
+    }
+   ]
+  },
+  {
+   "name": "أيقونات",
+   "items": [
+    {
+     "t": "Lucide",
+     "u": "https://lucide.dev",
+     "d": "أيقونات SVG متسقة مجانية"
+    },
+    {
+     "t": "Tabler Icons",
+     "u": "https://tabler.io/icons",
+     "d": "5000+ أيقونة SVG"
+    },
+    {
+     "t": "Phosphor",
+     "u": "https://phosphoricons.com",
+     "d": "أيقونات بستة أوزان"
+    },
+    {
+     "t": "Iconify",
+     "u": "https://icon-sets.iconify.design",
+     "d": "200+ مجموعة في واجهة واحدة"
+    },
+    {
+     "t": "Material Symbols",
+     "u": "https://fonts.google.com/icons",
+     "d": "أيقونات جوجل الرسمية"
+    }
+   ]
+  },
+  {
+   "name": "واجهات ومكوّنات",
+   "items": [
+    {
+     "t": "Tailwind UI Blocks",
+     "u": "https://tailwindui.com",
+     "d": "مكوّنات جاهزة"
+    },
+    {
+     "t": "shadcn/ui",
+     "u": "https://ui.shadcn.com",
+     "d": "مكوّنات React أنيقة"
+    },
+    {
+     "t": "DaisyUI",
+     "u": "https://daisyui.com",
+     "d": "ثيمات Tailwind جاهزة"
+    },
+    {
+     "t": "Uiverse",
+     "u": "https://uiverse.io",
+     "d": "عناصر CSS جاهزة بضغطة نسخ"
+    },
+    {
+     "t": "Material 3",
+     "u": "https://m3.material.io",
+     "d": "نظام تصميم أندرويد الرسمي"
+    }
+   ]
+  },
+  {
+   "name": "تدرجات وألوان",
+   "items": [
+    {
+     "t": "Coolors",
+     "u": "https://coolors.co",
+     "d": "توليد لوحات ألوان"
+    },
+    {
+     "t": "UI Gradients",
+     "u": "https://uigradients.com",
+     "d": "تدرجات جاهزة"
+    },
+    {
+     "t": "Mesh Gradient",
+     "u": "https://meshgradient.com",
+     "d": "تدرجات شبكية 3D"
+    },
+    {
+     "t": "Realtime Colors",
+     "u": "https://realtimecolors.com",
+     "d": "معاينة ألوان فورية"
+    }
+   ]
+  },
+  {
+   "name": "خطوط عربية",
+   "items": [
+    {
+     "t": "Google Fonts Arabic",
+     "u": "https://fonts.google.com/?subset=arabic",
+     "d": "خطوط عربية مجانية"
+    },
+    {
+     "t": "Cairo",
+     "u": "https://fonts.google.com/specimen/Cairo",
+     "d": "خط عربي حديث للواجهات"
+    },
+    {
+     "t": "Tajawal",
+     "u": "https://fonts.google.com/specimen=Tajawal",
+     "d": "خط عربي نظيف"
+    },
+    {
+     "t": "IBM Plex Arabic",
+     "u": "https://fonts.google.com/specimen/IBM+Plex+Sans+Arabic",
+     "d": "خط تقني احترافي"
+    }
+   ]
+  },
+  {
+   "name": "صور ورسوم",
+   "items": [
+    {
+     "t": "Unsplash",
+     "u": "https://unsplash.com",
+     "d": "صور مجانية عالية الجودة"
+    },
+    {
+     "t": "Pexels",
+     "u": "https://pexels.com",
+     "d": "صور وفيديو مجاني"
+    },
+    {
+     "t": "unDraw",
+     "u": "https://undraw.co",
+     "d": "رسوم توضيحية قابلة للتلوين"
+    },
+    {
+     "t": "Storyset",
+     "u": "https://storyset.com",
+     "d": "رسوم متجهة قابلة للتخصيص"
+    }
+   ]
+  }
+ ]
+}
