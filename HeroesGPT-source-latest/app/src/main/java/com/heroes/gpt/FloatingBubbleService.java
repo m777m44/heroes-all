@@ -81,7 +81,6 @@ public class FloatingBubbleService extends Service implements BuddyGuard.Approva
     /** معرّف محادثة الفقاعة داخل سجل التطبيق. */
     private String bubbleChatId = null;
     private ScrollView chatScroll;
-    private ThinkingView sheetThinking;
     private LinearLayout approvalBox;
     private TextView approvalTitle;
     private TextView approvalDetail;
@@ -842,7 +841,6 @@ public class FloatingBubbleService extends Service implements BuddyGuard.Approva
             BuddyAccessibilityService.takeBackControl();
             addStepLine("· ✕ Stopped — you have control");
             stopBtn.setVisibility(View.GONE);
-            sheetThinking.stop();
         });
         stopBtn = stopTv;
         LinearLayout.LayoutParams slp = new LinearLayout.LayoutParams(30 * dp, 30 * dp);
@@ -910,11 +908,7 @@ public class FloatingBubbleService extends Service implements BuddyGuard.Approva
                 "مرحبًا! أنا أطفو فوق شاشتك. اضغط 👁 بالأسفل أو اسأل أي شيء — الإجراءات الحساسة تتوقف دائمًا بانتظار موافقتك."));
         restoreSavedConversation();
 
-        // 60fps ThinkingView with sculpted "M" shatter/reassemble + color-cycling "Thinking"
-        sheetThinking = new ThinkingView(this);
-        sheetThinking.setCompact(true);
-        sheetThinking.setVisibility(View.GONE);
-        card.addView(sheetThinking, new LinearLayout.LayoutParams(-1, 46 * dp));
+
 
         // Prominent "NEEDS YOUR OK" Approval Card (matches screenshot #2!)
         approvalBox = new LinearLayout(this);
@@ -1233,7 +1227,6 @@ public class FloatingBubbleService extends Service implements BuddyGuard.Approva
         addUserBubble(prompt);
         contextLog.add("User: " + prompt);
         stopBtn.setVisibility(View.VISIBLE);
-        sheetThinking.start("Thinking");
         String ctx = String.join("\n", contextLog.subList(Math.max(0, contextLog.size() - 6), contextLog.size()));
 
         executor.execute(() -> HeroesAllAgent.run(this, null, prompt, ctx, HeroesAllAgent.TEAM_SOLO, true,
@@ -1243,7 +1236,6 @@ public class FloatingBubbleService extends Service implements BuddyGuard.Approva
                     }
                     @Override public void onThinking(String statusLabel, String glyph) {
                         main.post(() -> {
-                            if (sheetThinking != null) sheetThinking.start(statusLabel, glyph);
                             updatePill("Using your phone · " + statusLabel, true);
                         });
                     }
@@ -1251,7 +1243,6 @@ public class FloatingBubbleService extends Service implements BuddyGuard.Approva
                     @Override public void onDelta(String chunk) {}
                     @Override public void onDone(String finalAnswer, List<String> steps) {
                         main.post(() -> {
-                            if (sheetThinking != null) sheetThinking.stop();
                             if (stopBtn != null) stopBtn.setVisibility(View.GONE);
                             updatePill("", false);
                             String ans = (finalAnswer == null || finalAnswer.isEmpty()) ? "Done." : finalAnswer;
@@ -1261,7 +1252,6 @@ public class FloatingBubbleService extends Service implements BuddyGuard.Approva
                     }
                     @Override public void onError(String message) {
                         main.post(() -> {
-                            if (sheetThinking != null) sheetThinking.stop();
                             if (stopBtn != null) stopBtn.setVisibility(View.GONE);
                             updatePill("", false);
                             addStepLine("· ✕ " + message);
