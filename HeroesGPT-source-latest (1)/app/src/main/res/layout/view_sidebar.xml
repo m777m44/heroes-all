@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/con_sidebar"
+    android:layout_width="268dp"
+    android:layout_height="match_parent"
+    android:layout_gravity="left"
+    android:background="@color/drawer"
+    android:elevation="18dp"
+    android:orientation="vertical"
+    android:visibility="gone">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="70dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp"
+        android:paddingEnd="10dp">
+
+        <ImageView
+            android:id="@+id/side_avatar"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/bg_buddy_mascot"
+            android:padding="6dp"
+            android:src="@drawable/bubble_face" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/side_brand_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="HEROESGPT"
+                android:textColor="@color/text"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/side_brand_sub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="v22.0 · Unified Heroes All"
+                android:textColor="@color/accent"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <ImageButton
+            android:id="@+id/side_close"
+            style="@style/RefIconButton"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:contentDescription="Close"
+            android:src="@drawable/ic_close" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/side_scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="18dp">
+
+            <!-- Hidden in v18.0.0: 10-specialist Agent Heroes runs invisibly inside HEROES AGENTS -->
+            <TextView
+                android:id="@+id/side_new_heroes"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_new_chat"
+                android:layout_width="match_parent"
+                android:layout_height="46dp"
+                android:background="@drawable/bg_glow_button"
+                android:contentDescription="New chat"
+                android:drawableStart="@drawable/ic_add"
+                android:drawablePadding="10dp"
+                android:drawableTint="#FFFFFFFF"
+                android:gravity="center_vertical"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="New chat"
+                android:textColor="#FFFFFFFF"
+                android:textSize="13.5sp"
+                android:textStyle="bold" />
+
+            
+            <!-- v41.0.0: WORKSPACE section label hidden at the user's request --><TextView
+                android:id="@+id/side_workspace_label"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:paddingStart="10dp"
+                android:paddingTop="14dp"
+                android:paddingBottom="5dp"
+                android:text="WORKSPACE"
+                android:textColor="@color/text_faint"
+                android:textSize="10sp"
+                android:textStyle="bold" 
+                android:visibility="gone" />
+
+            
+            <!-- v41.0.0: Chat sidebar row hidden at the user's request (the chat itself stays) --><TextView
+                android:id="@+id/side_chat"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="@drawable/bg_sidebar_selected"
+                android:drawableStart="@drawable/ic_chat"
+                android:drawablePadding="12dp"
+                android:drawableTint="@color/text"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="10dp"
+                android:text="Chat"
+                android:textColor="@color/text"
+                android:textSize="13.5sp" 
+                android:visibility="gone" />
+
+            <!-- Hidden in v18.0.0: Programming tools merged automatically into HEROES AGENTS -->
+            <TextView
+                android:id="@+id/side_code"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            
+            <!-- v41.0.0: All-history sidebar row hidden at the user's request --><TextView
+                android:id="@+id/side_chats"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:drawableStart="@drawable/ic_history"
+                android:drawablePadding="12dp"
+                android:drawableTint="@color/text_dim"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="10dp"
+                android:text="All history"
+                android:textColor="@color/text_dim"
+                android:textSize="13.5sp" 
+                android:visibility="gone" />
+
+            <!-- Projects button removed entirely in v18.0.0 -->
+
+            <!-- Consolidated into the top-right Settings gear menu (⚙️);
+                 HEROES Hub & HEROES Core Tools run silently in the background. -->
+            <TextView
+                android:id="@+id/side_themes"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_titan"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_buddy_hub"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_bubble"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_search"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_keys"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_nexus"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_harness"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_omega"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_vault"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            
+            <!-- v41.0.0: Archived sidebar row hidden at the user's request --><TextView
+                android:id="@+id/side_archived"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:drawableStart="@drawable/ic_archive"
+                android:drawablePadding="12dp"
+                android:drawableTint="@color/text_dim"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="10dp"
+                android:text="Archived"
+                android:textColor="@color/text_dim"
+                android:textSize="13.5sp" 
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="10dp"
+                android:paddingEnd="8dp"
+                android:paddingBottom="5dp">
+
+                <TextView
+                    android:id="@+id/side_recents_label"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="RECENTS"
+                    android:textColor="@color/text_faint"
+                    android:textSize="10sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/side_recents_clear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginEnd="8dp"
+                    android:background="?android:attr/selectableItemBackground"
+                    android:contentDescription="Clear all recent chats"
+                    android:padding="4dp"
+                    android:text="🗑️"
+                    android:textColor="@color/text_dim"
+                    android:textSize="12sp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/side_recents_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/text_faint"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/side_recents"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="12dp"
+                android:layout_marginBottom="6dp"
+                android:background="@color/border_soft" />
+
+            <TextView
+                android:id="@+id/side_updates"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_services"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <!-- Hidden in v18.0.0: Puter Keyless AI routed silently in background -->
+            <TextView
+                android:id="@+id/side_puter"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_apk_builder"
+                android:layout_width="0dp"
+                android:layout_height="0dp"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/side_open_mm"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="HEROES Tools"
+                android:drawableStart="@drawable/ic_settings_gear"
+                android:drawablePadding="12dp"
+                android:drawableTint="@color/accent"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="10dp"
+                android:text="أدوات HEROES · Tools"
+                android:textColor="@color/text"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/side_open_settings"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:background="?android:attr/selectableItemBackground"
+                android:contentDescription="Settings"
+                android:drawableStart="@drawable/ic_settings_gear"
+                android:drawablePadding="12dp"
+                android:drawableTint="@color/accent"
+                android:gravity="center_vertical"
+                android:paddingStart="12dp"
+                android:paddingEnd="10dp"
+                android:text="Settings &amp; Tools"
+                android:textColor="@color/text"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/side_copyright"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:gravity="center"
+                android:paddingTop="6dp"
+                android:paddingBottom="4dp"
+                android:text="&#x2066;© 2026 HEROES AGENTS · v62.0.0&#x2069;"
+                android:textColor="@color/text_faint"
+                android:textSize="10sp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
