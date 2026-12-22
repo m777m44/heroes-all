@@ -1,0 +1,332 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <!-- The in-app bubble gallery shows image thumbnails after a user opens Attach. -->
+    <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+    <uses-permission android:name="android.permission.READ_MEDIA_VISUAL_USER_SELECTED" />
+    <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <uses-permission android:name="android.permission.USE_BIOMETRIC" />
+    <uses-permission android:name="android.permission.USE_FINGERPRINT" />
+    <uses-permission android:name="android.permission.SYSTEM_ALERT_WINDOW" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.REQUEST_IGNORE_BATTERY_OPTIMIZATIONS" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <!-- v31: the background task's safety net (restart check after a swipe, notice after a reboot). -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
+    <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
+
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.LAUNCHER" />
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <!-- v30: browsers that offer Custom Tabs, for the sign-in pages -->
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW" />
+            <category android:name="android.intent.category.BROWSABLE" />
+            <data android:scheme="https" />
+        </intent>
+    </queries>
+
+    <supports-screens
+        android:anyDensity="true"
+        android:largeScreens="true"
+        android:normalScreens="true"
+        android:smallScreens="true"
+        android:xlargeScreens="true" />
+
+    <application
+        android:name=".App"
+        android:label="@string/app_name"
+        android:icon="@mipmap/ic_mahdi"
+        android:roundIcon="@mipmap/ic_mahdi"
+        android:theme="@style/AppTheme"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:extractNativeLibs="true"
+        android:resizeableActivity="true"
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:supportsRtl="true">
+
+        <!-- v32: one-tap Google sign-in (the phone's account list, drawn by Google Play services) -->
+        <activity
+            android:name=".GoogleSignInActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+
+        <!-- v28: end of an OAuth 2.0 sign-in started in the Plugins menu -->
+        <activity
+            android:name=".OAuthRedirectActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <!-- Scheme only: a path is ignored by Android when the URI has no host. -->
+                <data android:scheme="com.heroes.gpt" />
+            </intent-filter>
+            <!-- v30: heroesgpt://oauth/callback, the deep link the Custom Tab returns through -->
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data
+                    android:host="oauth"
+                    android:pathPrefix="/callback"
+                    android:scheme="heroesgpt" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".NexusActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".HarnessActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".TitanActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <activity
+            android:name=".OmegaActivity"
+            android:exported="false" />
+        <activity
+            android:name=".OmegaToolsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".OmegaToolRunnerActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".OmegaAgentActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ConsoleActivity"
+            android:exported="true"
+            android:resizeableActivity="true"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboardHidden"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <category android:name="android.intent.category.BROWSABLE" />
+                <data android:scheme="com.heroes.gpt" android:host="oauth2redirect" />
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+
+        <activity
+            android:name=".ArenaHomeActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".AgentHeroesActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".ServicesActivity"
+            android:exported="false" />
+
+        <activity
+            android:name=".PuterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+
+        <activity android:name=".CockpitActivity" android:exported="false" />
+        <activity android:name=".RunActivity" android:exported="false" />
+        <activity android:name=".TeamActivity" android:exported="false" />
+        <activity android:name=".ProvidersActivity" android:exported="false" />
+        <activity android:name=".ProjectsActivity" android:exported="false" />
+        <activity android:name=".LibraryActivity" android:exported="false" />
+        <activity android:name=".ArenaActivity" android:exported="false" />
+        <activity android:name=".ChatActivity" android:exported="false" />
+        <activity android:name=".UpdateActivity" android:exported="false" />
+        <activity android:name=".LockActivity" android:exported="false" />
+        <activity android:name=".StatsActivity" android:exported="false" />
+        <activity android:name=".ChatsActivity" android:exported="false" />
+        <activity android:name=".GithubActivity" android:exported="false" />
+        <activity android:name=".SourcesActivity" android:exported="false" />
+        <activity android:name=".RepoLibraryActivity" android:exported="false" />
+        <activity android:name=".SourcePanelActivity" android:exported="false" />
+        <activity android:name=".ScriptRunnerActivity" android:exported="false"
+            android:hardwareAccelerated="true" />
+        <activity android:name=".SearchActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".RecordsActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".MemoryLogActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+
+        <activity
+            android:name=".BuddyControlActivity"
+            android:exported="false"
+            android:label="Heroes All · Buddy Hub"
+            android:windowSoftInputMode="adjustResize" />
+
+                <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.fileprovider"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <receiver
+            android:name=".HeroesWidgetProvider"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/widget_info" />
+        </receiver>
+
+                <receiver
+            android:name=".Reminders$Fire"
+            android:exported="false" />
+
+<service
+            android:name=".WakeWordService"
+            android:exported="false"
+            android:foregroundServiceType="microphone" />
+
+<service
+            android:name=".BuddyAccessibilityService"
+            android:exported="false"
+            android:label="Heroes All (HEROESGPT)"
+            android:permission="android.permission.BIND_ACCESSIBILITY_SERVICE">
+            <intent-filter>
+                <action android:name="android.accessibilityservice.AccessibilityService" />
+            </intent-filter>
+            <meta-data
+                android:name="android.accessibilityservice"
+                android:resource="@xml/buddy_accessibility_config" />
+        </service>
+
+        <service
+            android:name=".BuddyNotificationService"
+            android:exported="false"
+            android:label="Heroes All Notifications"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+
+        <activity
+            android:name=".BubbleAttachActivity"
+            android:exported="false"
+            android:theme="@style/AppTheme"
+            android:windowSoftInputMode="adjustResize" />
+
+        <service
+            android:name=".FloatingBubbleService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Floating AI phone assistant bubble and local 127.0.0.1 MCP server" />
+        </service>
+
+        <!-- v56: persistent background engine holding local HEROES backend & MCP (:8765) alive. -->
+        <service
+            android:name=".HeroesBackendService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- v29: keeps a running task alive in the background (ongoing notification with a stop button). -->
+        <service
+            android:name=".TaskService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="dataSync" />
+
+        <!-- v45: keeps a DSH harness session (local sandbox or remote host) alive in the background. -->
+        <service
+            android:name=".DshForegroundService"
+            android:exported="false"
+            android:stopWithTask="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Keeps the DeepSeek Harness (DSH) engine session alive for the user's active task" />
+        </service>
+
+        <!-- v31: woken by TaskService's alarm and after a reboot; see TaskRevival for the rules. -->
+        <receiver
+            android:name=".TaskRestartReceiver"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
+            </intent-filter>
+        </receiver>
+
+        <provider
+            android:name=".ApkProvider"
+            android:authorities="com.heroes.gpt.apk"
+            android:exported="false"
+            android:grantUriPermissions="true" />
+        <activity android:name=".MmDiagnoseActivity" android:exported="false" android:label="تشخيص التثبيت" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmBuildToolsActivity" android:exported="false" android:label="أدوات البناء" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmDebianSetupActivity" android:exported="false" android:label="إعداد Debian" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmDebianActivity" android:exported="false" android:label="Debian" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmDesktopNativeActivity" android:exported="false" android:label="سطح المكتب (RFB)" android:theme="@style/AppTheme" android:networkSecurityConfig="@xml/network_security_config" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmDesktopActivity" android:exported="false" android:label="سطح المكتب" android:theme="@style/AppTheme" android:networkSecurityConfig="@xml/network_security_config" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmSttActivity" android:exported="false" android:label="تحويل الكلام لنص" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmVoiceWebActivity" android:exported="false" android:label="واجهة الصوت" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmWebLoginActivity" android:exported="false" android:label="تكاملات المواقع" android:theme="@style/AppTheme" android:networkSecurityConfig="@xml/network_security_config" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmVoiceCallActivity" android:exported="false" android:label="اتصال صوتي" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmAccountActivity" android:exported="false" android:label="الحساب" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmSelfTestActivity" android:exported="false" android:label="فحص ذاتي" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmResourcesActivity" android:exported="false" android:label="موارد المطور" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmSkillsActivity" android:exported="false" android:label="مكتبة المهارات" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmApisActivity" android:exported="false" android:label="كتالوج API" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmIntegrationsActivity" android:exported="false" android:label="التكاملات" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".MmLockActivity" android:exported="false" android:label="دخول HEROES" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".MmHubActivity" android:exported="false" android:label="مركز MM" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".PromptsActivity" android:exported="false" android:label="مكتبة البرومبتات" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" />
+        <activity android:name=".TerminalActivity" android:exported="false" android:label="الطرفية" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ToolboxActivity" android:exported="false" android:label="صندوق الأدوات" android:theme="@style/AppTheme" android:configChanges="orientation|screenSize|keyboardHidden|smallestScreenSize|screenLayout|uiMode" android:windowSoftInputMode="adjustResize" />
+    </application>
+
+</manifest>

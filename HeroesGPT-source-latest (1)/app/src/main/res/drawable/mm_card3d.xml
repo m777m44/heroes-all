@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- بطاقة 3D: ظل ناعم متعدد الطبقات + تدرّج قطري + حافة زجاجية + لمعة علوية -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- ظل خارجي ناعم -->
+    <item android:bottom="6dp" android:left="1dp" android:right="1dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="22dp" />
+            <solid android:color="#55000000" />
+        </shape>
+    </item>
+    <!-- ظل قريب -->
+    <item android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="21dp" />
+            <solid android:color="#77000000" />
+        </shape>
+    </item>
+    <!-- السطح -->
+    <item android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp" />
+            <gradient
+                android:type="linear"
+                android:angle="315"
+                android:startColor="#232C46"
+                android:centerColor="#18203A"
+                android:endColor="#10162A" />
+            <stroke android:width="1dp" android:color="#26FFFFFF" />
+        </shape>
+    </item>
+    <!-- لمعة علوية زجاجية -->
+    <item android:bottom="2dp">
+        <shape android:shape="rectangle">
+            <corners android:radius="20dp" />
+            <gradient
+                android:type="linear"
+                android:angle="270"
+                android:startColor="#1AFFFFFF"
+                android:centerColor="#00FFFFFF"
+                android:endColor="#00000000" />
+        </shape>
+    </item>
+</layer-list>
