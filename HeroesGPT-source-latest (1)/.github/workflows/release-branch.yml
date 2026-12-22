@@ -1,0 +1,70 @@
+name: Signed Branch Release
+# Builds and verifies the signed release APK of a working branch before it is merged.
+
+on:
+  push:
+    branches: [ 'arena/**' ]
+    paths:
+      - 'app/**'
+      - '.github/workflows/release-branch.yml'
+  workflow_dispatch:
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Run JVM regression suites
+        run: bash tests/run-preview-tests.sh
+      - name: Set up Android SDK
+        run: |
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null 2>&1 || true
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0" > /dev/null
+      - uses: gradle/actions/setup-gradle@v5
+      - name: Build & verify signed release
+        run: |
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
+          set -o pipefail
+          if ! GRADLE_RETRY_LOG=/tmp/release-build.log bash scripts/gradle-retry.sh clean assembleRelease --no-daemon; then
+            python3 - <<'PYERR'
+          import pathlib
+          text = pathlib.Path('/tmp/release-build.log').read_text(errors='replace')
+          lines = text.splitlines()
+          matches = [i for i, line in enumerate(lines) if ' error:' in line or 'What went wrong' in line]
+          excerpts = '\n'.join('\n'.join(lines[max(0, i-1):i+5]) for i in matches[:8]) or '\n'.join(lines[-25:])
+          print('::error title=Release build failed::' + excerpts.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A'))
+          PYERR
+            exit 1
+          fi
+          APK="app/build/outputs/apk/release/app-release.apk"
+          ls -la app/build/outputs/apk/release/
+          "$ANDROID_HOME/build-tools/34.0.0/apksigner" verify --verbose --print-certs "$APK"
+          VERSION=$(grep -oP 'versionName\s+"\K[^"]+' app/build.gradle)
+          VCODE=$(grep -oP 'versionCode\s+\K[0-9]+' app/build.gradle)
+          BADGING=$("$ANDROID_HOME/build-tools/34.0.0/aapt2" dump badging "$APK" | head -n 5)
+          echo "$BADGING"
+          echo "$BADGING" | grep -q "name='com.heroes.gpt'"
+          echo "$BADGING" | grep -q "versionCode='${VCODE}'"
+          echo "$BADGING" | grep -q "versionName='${VERSION}'"
+          APK_SIZE=$(stat -c %s "$APK")
+          echo "Signed APK size: $APK_SIZE bytes (v${VERSION} code ${VCODE})"
+
+      - name: Upload release build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v6
+        with:
+          name: release-build-log
+          path: /tmp/release-build.log
+          if-no-files-found: ignore
+      - name: Upload verified branch APK
+        uses: actions/upload-artifact@v6
+        with:
+          name: HeroesGPT-signed-branch-APK
+          path: app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
